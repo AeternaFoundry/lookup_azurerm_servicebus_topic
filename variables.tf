@@ -4,11 +4,17 @@ Map of servicebus_topic_lookup, attributes below
 Required:
     - name
     - namespace_id
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     name         = string
     namespace_id = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
