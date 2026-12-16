@@ -24,6 +24,13 @@ EOT
     ])
     error_message = "The topic name can contain only letters, numbers, periods, hyphens, tildas, forward slashes and underscores. The namespace must start with a letter or number, and it must end with a letter or number and be less then 260 characters long."
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.servicebus_topic_lookup : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.namespace_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
 }
 
